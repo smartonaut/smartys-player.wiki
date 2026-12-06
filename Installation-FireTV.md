@@ -1,6 +1,25 @@
 # Installation — Fire TV / Android TV (Schritt für Schritt)
 
-## Variante A — APK direkt auf dem Fire TV (ohne PC)
+> 👨‍👩‍👧 **Normalnutzer ohne PC?** → **[SMARTYS M3U PLAYER — Komplette Anleitung](Installation-FireTV-Nutzer)** (Down­loader-App + Code `2166692` — kein ADB nötig!)
+> 👨‍💻 **Entwickler / fortgeschritten:** Anleitung unten.
+
+## Variante A — Downloader-App (ohne PC, Empfehlung)
+
+### Entwickler-Optionen → Unbekannte Quellen
+1. **Einstellungen → Apps & Spiele → Unbekannte Quellen** (bei neuem Fire TV: Mein Fire TV → Entwickleroptionen)
+2. **Downloader** auf „ZULASSEN" (erst nach Installation möglich)
+
+### Downloader installieren
+1. Fire TV → **Apps & Spiele** → suche **Downloader** → App von **AFTVnews.com** (665k+ Bewertungen)
+2. **HERUNTERLADEN**
+
+### Smartys Player laden
+1. Downloader öffnen → Code eingeben: **2166692** (Permalink: https://aftv.news/2166692)
+2. **INSTALLIEREN** → APK laden → **INSTALLIEREN**
+
+Fertig fürs Einrichten: **[Nutzeranleitung mit Panel-Setup](Installation-FireTV-Nutzer)** (Player-ID + Passwort + M3U-URL).
+
+## Variante B — APK direkt auf dem Fire TV (ohne PC)
 
 ### Entwickler-Optionen aktivieren
 1. **Einstellungen → Mein Fire TV → Info**
@@ -12,7 +31,7 @@
 3. Beim ersten Öffnen: **„Apps aus unbekannten Quellen"** erlauben
 4. APK öffnen → **Installieren** → fertig
 
-## Variante B — ADB vom PC
+## Variante C — ADB vom PC
 
 ### TV vorbereiten
 Einstellungen → Entwickleroptionen → **Netzwerk-Debugging aktivieren** (IP + Port `5555` wird angezeigt).
