@@ -1,42 +1,27 @@
-# Installation — Desktop (Windows / macOS / Linux)
+# Installation — Desktop (Übersicht)
 
-> **Zielvorgabe:** Soll auf Desktop-Systemen den **VLC** ablösen — normale Dateien, Streams und Playlists plus IPTV-Features.
+> **Zielvorgabe:** Soll auf Desktop den **VLC** ablösen — lokale Dateien, Streams, Playlists plus IPTV.
 
-## Status
+## Release-Builds (normaler Nutzer)
 
-In Arbeit. Builds erscheinen in den [Releases](https://github.com/smartonaut/smartys-player/releases), sobald die Desktop-Version den VLC-Ersetzungsstand erreicht hat.
+Bundles erscheinen in den [Releases](https://github.com/smartonaut/smartys-player/releases):
 
-## Aus Quellcode bauen (für Entwickler)
+- **Windows:** `.msi` / Portable `.exe` → einfach installieren, kein JDK nötig
+- **Linux:** `.deb` / `.rpm` → `sudo apt install ./Datei.deb`
+- **macOS:** `.dmg` → in Programme ziehen
 
-### Voraussetzungen
-- **JDK 17+** (z.B. Temurin)
-- **Gradle** (Wrapper liegt im Repo)
-- Desktop-Kernel-Subsysteme für Compose Desktop sind automatisch enthalten
+## Aus Quellcode bauen — je OS eine eigene Anleitung
 
-### Build + Start
-```bash
-cd desktop/
-./gradlew :desktop:run        # Test-Lauf
-./gradlew :desktop:packageDistributionForCurrentOS    # Installationsbundle
-```
-
-Erzeugte Bundle liegen unter:
-```
-desktop/desktop/build/compose/binaries/main/
-```
-(Windows `.msi`/`.exe`, macOS `.dmg`, Linux `.deb`/`.rpm`)
+- **[Windows](Installation-Desktop-Windows)** — Windows-first (die Mehrheit): Temurin-JDK-Installer inkl. JAVA_HOME-Option, PowerShell, `gradlew.bat`, Long-Path- und Antivirus-Stolpersteine
+- **[Linux + macOS](Installation-Desktop-LinuxMac)** — `apt`/`dnf`/Homebrew, `./gradlew`, Wayland-Skalierung, macOS-Quarantäne
 
 ## Was der Desktop-Player können soll
 
-- Lokale Dateien (Videos: mkv/mp4/avi, Musik: mp3/flac, Bilder)
+- Lokale Dateien (Videos: mkv/mp4/avi, Musik: mp3/flac)
 - Streams (HLS, DASH, RTSP, URLs)
-- Playlists (m3u-Datei) und Merkliste
+- Playlists (m3u) und Merkliste
 - IPTV-Logik (Xtream-Codes, EPG) wie bei den TV-Versionen
 
-## Troubleshooting
+## Status
 
-| Fehler | Ursache | Lösung |
-|--------|---------|--------|
-| Gradle findet JDK nicht | Falsche JAVA_HOME | `export JAVA_HOME=/Pfad/zum/JDK-17` |
-| Build hängt bei „resolving dependencies" | First-run-Download | Einfach laufen lassen, erste Ausführung lädt Gradle-Deps |
-| `.msi` nicht da | nur Windows | `packageDistributionForCurrentOS` unter Windows starten |
+In Arbeit — Desktop-Bundle landen in den Releases, sobald die VLC-Parität steht.
