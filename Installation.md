@@ -1,25 +1,19 @@
 # Installation
 
-## LG webOS
-1. Developer Mode App installieren (LG Content Store) und mit Developer-Account starten
-2. IPK aus [Releases](https://github.com/smartonaut/smartys-player/releases) laden
-3. Auf dem Entwickler-Rechner: `ares-install --device tv com.smartys.tech_1.5.78_all.ipk`
-Details: [webos/README](https://github.com/smartonaut/smartys-player/blob/main/webos/README.md)
+Ausführliche Anleitung je Plattform — inkl. Developer-Mode-Einrichtung, Tools und Troubleshooting-Tabelle:
 
-## Samsung Tizen
-1. Samsung Developer Mode aktivieren
-2. WGT aus [Releases](https://github.com/smartonaut/smartys-player/releases) laden
-3. `tizen install -n SmartysIPTV.wgt -t <TV-IP>`
-Details: [tizen/README](https://github.com/smartonaut/smartys-player/blob/main/tizen/README.md)
+| Plattform | Anleitung |
+|-----------|-----------|
+| **LG webOS** | [Installation-webOS](Installation-webOS) |
+| **Samsung Tizen** | [Installation-Tizen](Installation-Tizen) |
+| **Fire TV / Android TV** | [Installation-FireTV](Installation-FireTV) |
+| **Desktop (Win/Mac/Linux)** | [Installation-Desktop](Installation-Desktop) |
+| **Android Handy / iOS** | [Installation-Mobile](Installation-Mobile) |
 
-## Fire TV / Android TV
-1. APK aus [Releases](https://github.com/smartonaut/smartys-player/releases) laden (z.B. SmartysPlayer-v0.8.52-firetv.apk)
-2. Downloads-Installation aktivieren → APK öffnen
-Alternativ via ADB: `adb install -r app-tv-release.apk`
+Kurzfassung:
 
-## Desktop (Windows/macOS/Linux)
-Noch in Entwicklung — Builds erscheinen in [Releases](https://github.com/smartonaut/smartys-player/releases).
-Ziel: **VLC-Ersatz** (lokale Dateien, Streams, Playlists)
-
-## iOS
-Private Beta — auf Anfrage über TestFlight.
+- **LG webOS:** Developer-Mode-App im Content Store, dann `ares-install --device tv <ipk>` — IPK aus [Releases](https://github.com/smartonaut/smartys-player/releases)
+- **Tizen:** Apps-Menü mit **12345** → Developer Mode, Certificate Manager mit TV-DUID, dann `tizen install -n <wgt>` — WGT aus [Releases](https://github.com/smartonaut/smartys-player/releases)
+- **FireTV:** APK direkt über Downloads-App (Variante A, ohne PC) oder via `adb connect + adb install` — APK aus [Releases](https://github.com/smartonaut/smartys-player/releases)
+- **Desktop:** Builds folgen in den Releases (Ziel: **VLC-Ersatz**)
+- **iOS:** private Beta per TestFlight, auf Anfrage
