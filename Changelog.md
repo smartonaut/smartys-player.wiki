@@ -24,6 +24,13 @@ Alle Plattformen auf einen Funktionsstand gebracht:
 
 ---
 
+## Downloads und Detaildokumentation
+
+- **[Aktuelle Pakete und direkte Downloadlinks](Home#aktuelle-pakete)**
+- **[Desktop-Release 2.4.2 mit DEB/RPM/MSI](https://github.com/smartonaut/smartys-iptv-desktop/releases/tag/v2.4.2)**
+- **[Installation nach Plattform](Installation)**
+- **[Entwicklung und CI](Development)**
+
 ## Meilensteine (Historie)
 
 - **webOS/Tizen 1.5.x** — Reife App mit EPG-Fallback, Mehrsprachig, Kamera-Wall, Demo-Modus, Elternkontrolle

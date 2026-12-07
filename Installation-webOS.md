@@ -13,15 +13,15 @@
 2. App starten → mit dem LG-Developer-Konto anmelden
 3. **Developer Mode aktivieren** (Taste)
 4. TV**neustarten** wenn gefordert
-5. Nach Neustart: Developer-App wieder öffnen → **„Developer Mode"** ist aktiv, **Passphrase** erscheint (z.B. `004F01`)
+5. Nach Neustart: Developer-App wieder öffnen → **„Developer Mode“** ist aktiv und die **Passphrase** wird angezeigt
 
 !!! note
-    Der Developer-Mode hat ein **1000-Stunden-Limit**. Wenn das Limit erreicht ist, wird Dev-Mode ausgeschaltet und alle Dev-Apps werden entfernt. Dev-Mode-App **nie manuell ausschalten** — das zählt als Exit.
+    Der Developer Mode ist **befristet**. Restlaufzeit in der Developer-Mode-App prüfen und rechtzeitig verlängern. Nach Ablauf können Entwickler-Apps entfernt werden und müssen anschließend erneut installiert werden.
 
 ## 2. CLI-Tools installieren (Entwicklerrechner)
 
 ```bash
-npm install -g webos-tools       # oder: @webos-tools/cli
+npm install -g @webos-tools/cli
 ```
 
 Prüfen:
@@ -37,7 +37,7 @@ ares-setup-device --listfull
 
 Neues Gerät hinzufügen (IP + Passphrase anpassen):
 ```bash
-ares-setup-device --add tv --host 192.168.1.87 --port 22 --username root --password <DEIN-PASSPHRASE> --mode dev
+ares-setup-device --add tv --host 192.0.2.10 --port 22 --username root --password <PASSPHRASE> --mode dev
 ```
 
 Alternativ in `~/.webos/ose/novacom-devices.json` manuell eintragen.
@@ -49,10 +49,10 @@ Alternativ in `~/.webos/ose/novacom-devices.json` manuell eintragen.
 
 ## 4. IPK installieren
 
-IPK aus den [Releases](https://github.com/smartonaut/smartys-player/releases) laden (z.B. `com.smartys.tech_1.5.78_all.ipk`) und:
+Die aktuelle **IPK 1.5.80** von [player.smartys.tech](https://player.smartys.tech/download/player_webos) laden und:
 
 ```bash
-ares-install --device tv com.smartys.tech_1.5.78_all.ipk
+ares-install --device tv com.smartys.tech_1.5.80_all.ipk
 ```
 
 Danach prüfen:

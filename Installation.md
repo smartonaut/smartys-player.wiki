@@ -1,19 +1,27 @@
 # Installation
 
-Ausführliche Anleitung je Plattform — inkl. Developer-Mode-Einrichtung, Tools und Troubleshooting-Tabelle:
+Wähle zuerst dein Gerät. Die Anleitungen unterscheiden ausdrücklich zwischen einer **Installation als Nutzer** und einem **Build aus dem Quellcode**.
 
-| Plattform | Anleitung |
-|-----------|-----------|
-| **LG webOS** | [Installation-webOS](Installation-webOS) |
-| **Samsung Tizen** | [Installation-Tizen](Installation-Tizen) |
-| **Fire TV / Android TV** | [Installation-FireTV](Installation-FireTV) |
-| **Desktop (Win/Mac/Linux)** | [Installation-Desktop](Installation-Desktop) |
-| **Android Handy / iOS** | [Installation-Mobile](Installation-Mobile) |
+| Gerät | Einfachster Weg | Ausführliche Anleitung |
+|---|---|---|
+| **Amazon Fire TV / Android TV** | APK direkt oder über die Downloader-App; kein PC zwingend nötig | [Fire TV / Android TV](Installation-FireTV) · [Nutzeranleitung](Installation-FireTV-Nutzer) |
+| **LG webOS** | IPK über den LG Developer Mode und `ares-install` | [LG webOS](Installation-webOS) |
+| **Samsung Tizen** | signiertes WGT über den Developer Mode | [Samsung Tizen](Installation-Tizen) |
+| **Windows 10/11** | fertiges MSI; kein JDK erforderlich | [Windows](Installation-Desktop-Windows) |
+| **Linux** | fertiges DEB oder RPM; keine separate VLC-/mpv-Installation erforderlich | [Linux](Installation-Desktop-Linux) |
+| **Android Smartphone** | Handy-APK von der Produktseite | [Android und iOS](Installation-Mobile) |
+| **iPhone / iPad** | unsignierte IPA lokal mit der eigenen Apple-ID signieren und sideloaden | [Android und iOS](Installation-Mobile) |
+| **Enigma2** | IPK auf der Box installieren | [Downloadbereich Enigma2](https://player.smartys.tech/#enigma2) |
 
-Kurzfassung:
+## Vor der Installation
 
-- **LG webOS:** Developer-Mode-App im Content Store, dann `ares-install --device tv <ipk>` — IPK aus [Releases](https://github.com/smartonaut/smartys-player/releases)
-- **Tizen:** Apps-Menü mit **12345** → Developer Mode, Certificate Manager mit TV-DUID, dann `tizen install -n <wgt>` — WGT aus [Releases](https://github.com/smartonaut/smartys-player/releases)
-- **FireTV:** APK über **Downloader-App** (AFTVnews) mit Code **2166692** (`aftv.news/2166692`) — ohne PC. Detail: [Installation-FireTV](Installation-FireTV)
-- **Desktop:** Builds folgen in den Releases (Ziel: **VLC-Ersatz**)
-- **iOS:** private Beta per TestFlight, auf Anfrage
+- Lade Pakete nur über **[player.smartys.tech](https://player.smartys.tech/)**, die verlinkten GitHub-Releases oder dieses Wiki.
+- Prüfe bei Desktop-Paketen optional die mitgelieferte `SHA256SUMS.txt`.
+- Ein Update sollte **über die vorhandene App** installiert werden. Deinstallationen können Player-ID, Favoriten und Einstellungen löschen.
+- Für den ersten Funktionstest ist keine Playlist nötig: siehe **[Demo-Modus](Demo-Modus)**.
+
+## Nach der Installation
+
+- **Eigene Inhalte:** Gerät im [Smartys Panel](https://panel.smartys.tech/) koppeln und eine eigene Playlist hinterlegen.
+- **Kein EPG bei einzelnen Sendern:** [EPG und Senderzuordnung](EPG) lesen.
+- **Fehler:** Plattform, App-Version, genaue Meldung und bereits getestete Schritte im [Forum](https://forum.smartys.tech/) oder als [GitHub-Issue](https://github.com/smartonaut/smartys-player/issues/new) angeben — niemals Passwörter oder komplette Playlist-URLs veröffentlichen.

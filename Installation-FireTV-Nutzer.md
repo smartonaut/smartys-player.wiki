@@ -88,4 +88,8 @@ Nach dem erfolgreichen Prüfen:
 2. Kanal wählen
 3. Viel Spaß!
 
-**Offizieller Download:** https://player.smartys.tech
+**Offizieller Download:** https://player.smartys.tech/download/player
+
+**Weiter:** [Installationsübersicht](Installation) · [EPG-Hilfe](EPG) · [FAQ](FAQ) · [Forum](https://forum.smartys.tech/)
+
+Beim Fehlerbericht niemals Pairing-Passwort, Sicherheits-Passwort oder die komplette M3U-URL veröffentlichen.

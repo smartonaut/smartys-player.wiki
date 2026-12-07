@@ -1,27 +1,33 @@
-# Installation — Desktop (Übersicht)
+# Installation — Desktop
 
-> **Zielvorgabe:** Soll auf Desktop den **VLC** ablösen — lokale Dateien, Streams, Playlists plus IPTV.
+Smartys IPTV Desktop ist für **Windows und Linux** verfügbar. Beide Pakete haben denselben Funktionsstand, enthalten aber bewusst nur die nativen Wiedergabe-Bibliotheken ihres eigenen Betriebssystems.
 
-## Release-Builds (normaler Nutzer)
+> **Kein separates JDK, VLC oder mpv nötig.** Die aktuellen Installationspakete enthalten die benötigte Laufzeitumgebung und Engines.
 
-Bundles erscheinen in den [Releases](https://github.com/smartonaut/smartys-player/releases):
+## Fertige Pakete
 
-- **Windows:** `.msi` / Portable `.exe` → einfach installieren, kein JDK nötig
-- **Linux:** `.deb` / `.rpm` → `sudo apt install ./Datei.deb`
-- **macOS:** `.dmg` → in Programme ziehen
+| System | Paket | Installation |
+|---|---|---|
+| Windows 10/11 x64 | [SmartysIPTV-2.4.2.msi](https://github.com/smartonaut/smartys-iptv-desktop/releases/download/v2.4.2/SmartysIPTV-2.4.2.msi) | [Windows-Anleitung](Installation-Desktop-Windows) |
+| Debian / Ubuntu / Mint x64 | [smartysiptv_2.4.2-1_amd64.deb](https://github.com/smartonaut/smartys-iptv-desktop/releases/download/v2.4.2/smartysiptv_2.4.2-1_amd64.deb) | [Linux-Anleitung](Installation-Desktop-Linux) |
+| Fedora / RHEL / openSUSE x64 | [smartysiptv-2.4.2-1.x86_64.rpm](https://github.com/smartonaut/smartys-iptv-desktop/releases/download/v2.4.2/smartysiptv-2.4.2-1.x86_64.rpm) | [Linux-Anleitung](Installation-Desktop-Linux) |
 
-## Aus Quellcode bauen — je OS eine eigene Anleitung
+**[Alle Dateien, Release Notes und SHA-256-Prüfsummen](https://github.com/smartonaut/smartys-iptv-desktop/releases/tag/v2.4.2)**
 
-- **[Windows](Installation-Desktop-Windows)** — Windows-first (die Mehrheit): Temurin-JDK-Installer inkl. JAVA_HOME-Option, PowerShell, `gradlew.bat`, Long-Path- und Antivirus-Stolpersteine
-- **[Linux + macOS](Installation-Desktop-LinuxMac)** — `apt`/`dnf`/Homebrew, `./gradlew`, Wayland-Skalierung, macOS-Quarantäne
+## Funktionen
 
-## Was der Desktop-Player können soll
+- Live-TV, Filme und Serien über die eigene Playlist,
+- XMLTV-EPG mit ergänzendem Panel und Namens-/Alias-Zuordnung,
+- Senderlogos in Liste und OSD, EPG-Zeitraster,
+- lokale Wiedergabe und Playlists,
+- Favoriten, Merkliste und „Weiterschauen“,
+- Aufnahme/Timeshift und Multi-View, soweit auf dem jeweiligen System verfügbar,
+- Demo-Modus ohne echte Zugangsdaten.
 
-- Lokale Dateien (Videos: mkv/mp4/avi, Musik: mp3/flac)
-- Streams (HLS, DASH, RTSP, URLs)
-- Playlists (m3u) und Merkliste
-- IPTV-Logik (Xtream-Codes, EPG) wie bei den TV-Versionen
+## Aktuell nicht angeboten
 
-## Status
+Es gibt derzeit **kein offizielles macOS-Paket**. Ein alter Wiki-Verweis auf DMG/Homebrew war deshalb falsch und wurde entfernt.
 
-In Arbeit — Desktop-Bundle landen in den Releases, sobald die VLC-Parität steht.
+## Hilfe
+
+[FAQ](FAQ) · [EPG und Cache](EPG) · [Forum](https://forum.smartys.tech/) · [Desktop-Quellcode und CI](Development#desktop)

@@ -27,7 +27,7 @@ Fertig fürs Einrichten: **[Nutzeranleitung mit Panel-Setup](Installation-FireTV
 
 ### Download + Installation
 1. **Downloads-App** auf dem Fire TV öffnen (oder Browser)
-2. APK aus den [Releases](https://github.com/smartonaut/smartys-player/releases) laden (z.B. `SmartysPlayer-v0.8.52-firetv.apk`)
+2. APK direkt von [player.smartys.tech](https://player.smartys.tech/download/player) laden — aktuell `0.8.53` / Build 72
 3. Beim ersten Öffnen: **„Apps aus unbekannten Quellen"** erlauben
 4. APK öffnen → **Installieren** → fertig
 
@@ -39,12 +39,12 @@ Einstellungen → Entwickleroptionen → **Netzwerk-Debugging aktivieren** (IP +
 ### PC: ADB verbinden + installieren
 
 ```bash
-adb connect 192.168.1.225:5555
+adb connect 192.0.2.10:5555
 adb devices                      # sollte das Gerät auflisten
-adb install -r SmartysPlayer-v0.8.52-firetv.apk
+adb install -r app-tv-release.apk
 ```
 
-`-r` = vorhandene Version drüber installieren (Versionlog bleibt).
+`-r` = vorhandene Version mit derselben Paket-ID und Signatur aktualisieren, ohne die App vorher zu löschen.
 
 ### App starten
 Auf dem Fire TV aus dem Launcher — oder:
@@ -57,7 +57,7 @@ adb shell monkey -p com.smartys.iptv -c android.intent.category.LAUNCHER 1
 | Fehler | Ursache | Lösung |
 |--------|---------|--------|
 | `adb: device offline` | IP/Port falsch oder Debugging aus | Einstellungen prüfen, TV neustarten, erneut `adb connect` |
-| „Installieren schlägt fehl" | Alte Version installiert mit eigener Signatur | Erst entfernen: `adb uninstall com.smartys.iptv` — dann neu installieren |
+| „Signatur stimmt nicht überein“ | APK stammt aus einer anderen Build-/Signaturquelle | **Nicht einfach deinstallieren** — dabei gehen App-Daten verloren. Offizielle APK von [player.smartys.tech](https://player.smartys.tech/download/player) verwenden oder vorher im [Forum](https://forum.smartys.tech/) nachfragen |
 | App verschwindet nach TV-Update | Fire TV Updates räumen Seiten-Apps manchmal weg | Variante A nochmal ausführen |
 | Kein Ton/Bild bei HLS | Fire TV 1. Gen: Codec-Support | Einstellungen im Player: „Software-Decoder" aktivieren |
 

@@ -1,50 +1,61 @@
-# Installation — Desktop Windows
+# Installation — Windows
 
-> **Zielvorgabe:** Soll auf Desktop den **VLC** ablösen — normale Dateien, Streams und Playlists plus IPTV-Features.
+## Als Nutzer installieren
 
-## Aus Release installieren (normaler Nutzer)
+1. **[SmartysIPTV-2.4.2.msi](https://github.com/smartonaut/smartys-iptv-desktop/releases/download/v2.4.2/SmartysIPTV-2.4.2.msi)** herunterladen.
+2. Optional die Datei gegen `SHA256SUMS.txt` im [Release v2.4.2](https://github.com/smartonaut/smartys-iptv-desktop/releases/tag/v2.4.2) prüfen:
 
-Bundles erscheinen in den [Releases](https://github.com/smartonaut/smartys-player/releases) — dort `SmartysPlayer-<version>-windows.msi` (oder `.exe` als Portable) herunterladen, doppelklicken, fertig. Kein JDK nötig, alles inklusive.
+   ```powershell
+   Get-FileHash .\SmartysIPTV-2.4.2.msi -Algorithm SHA256
+   ```
 
-## Aus Quellcode bauen (Entwickler)
+3. Das MSI doppelklicken und den Installationsassistenten durchlaufen.
+4. Smartys IPTV über das Startmenü öffnen.
+5. Zuerst den [Demo-Modus](Demo-Modus) testen oder das Gerät über das [Panel](https://panel.smartys.tech/) koppeln.
 
-### 1. JDK 17 installieren
+**Kein JDK und keine separate Installation von VLC oder mpv erforderlich.** Das Paket enthält ausschließlich die Windows-Engines.
 
-- [Temurin JDK 17](https://adoptium.net/temurin/releases/?version=17) → **Windows x64 `.msi`**
-- Beim Installer **„Set JAVA_HOME"** anhaken (ist sonst der häufigste Stolperstein)
+### Hinweis zu SmartScreen
 
-Prüfen in **PowerShell**:
+Das MSI ist derzeit nicht kommerziell codesigniert. Windows kann deshalb „Unbekannter Herausgeber“ oder einen SmartScreen-Hinweis anzeigen. Nur fortsetzen, wenn die Datei vom oben verlinkten offiziellen Release stammt und die Prüfsumme passt.
+
+### Update
+
+Die neue MSI über die bestehende Installation ausführen. Nicht vorher deinstallieren, solange Paket-ID und Signatur unverändert sind; dadurch bleiben Einstellungen eher erhalten.
+
+## Aus dem Quellcode bauen
+
+### Voraussetzungen
+
+- Windows x64,
+- Git,
+- **JDK 17**, beispielsweise [Temurin 17](https://adoptium.net/temurin/releases/?version=17),
+- [WiX Toolset](https://wixtoolset.org/) für das MSI,
+- die nativen Windows-Assets, die der CI-Workflow automatisch aus dem v2.2.8-Release lädt.
+
+PowerShell im Verzeichnis `desktop` des Hauptrepositorys:
+
 ```powershell
-java -version      # muss "17" anzeigen
-echo $env:JAVA_HOME
+java -version
+.\gradlew.bat :desktop:jvmTest :desktop:packageMsi --console=plain
 ```
 
-### 2. Repo klonen + bauen
+Ergebnis:
 
-```powershell
-git clone https://github.com/smartonaut/smartys-player.git
-cd smartys-player\desktop\
-.\gradlew.bat :desktop:run
+```text
+desktop\build\compose\binaries\main\msi\SmartysIPTV-2.4.2.msi
 ```
 
-Erster Lauf lädt Gradle + Dependencies (~2–5 min, einmalig).
+Der Paketbau bricht absichtlich ab, wenn Windows-Engines fehlen oder versehentlich Linux-Engines im Paket liegen würden.
 
-Installationsbundle erzeugen:
-```powershell
-.\gradlew.bat :desktop:packageDistributionForCurrentOS
-```
+## Fehlersuche
 
-Ergebnis liegt hier:
-```
-desktop\desktop\build\compose\binaries\main\msi\SmartysPlayer-<version>.msi
-```
+| Problem | Prüfung / Lösung |
+|---|---|
+| `JAVA_HOME` fehlt beim Build | JDK 17 installieren, `JAVA_HOME` setzen, PowerShell neu öffnen |
+| MSI-Bau findet WiX nicht | WiX installieren und Umgebung/PATH neu laden |
+| Windows warnt vor dem Installer | Quelle und SHA-256 prüfen; Hinweis nicht blind bei fremden Mirrors bestätigen |
+| Einzelne Sender ohne EPG | [EPG-Anleitung](EPG) und aktuelle Version 2.4.2 prüfen |
+| Wiedergabeproblem | Demo und zweite verfügbare Engine testen; dann im [Forum](https://forum.smartys.tech/) melden |
 
-## Troubleshooting (Windows-spezifisch)
-
-| Fehler | Ursache | Lösung |
-|--------|---------|--------|
-| `JAVA_HOME is not set` | Env-Variable fehlt | Systemsteuerung → System → Umgebungsvariablen → Neues: `JAVA_HOME = C:\Program Files\Eclipse Adoptium\jdk-17...` — **neue** PowerShell öffnen |
-| `javac -version unbekannt` | JRE statt JDK | Temurin **JDK** installieren, nicht nur Runtime |
-| Long-Path-Fehler im Gradle-Cache | Windows 260-Zeichen-Limit | Repo nicht zu tief ablegen (z.B. `C:\dev\` statt verschachtelter Desktop-Ordner) |
-| Antivirus blockt gradlew.bat | false positive | Ordner aus Schließung/Ausnahme nehmen |
-| `.msi` nicht erzeugt | Nur mit Windows-Bau | `packageDistributionForCurrentOS` unter Windows ausführen |
+**Weiter:** [Desktop-Übersicht](Installation-Desktop) · [Development](Development) · [FAQ](FAQ)
